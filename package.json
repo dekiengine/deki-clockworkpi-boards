@@ -2,7 +2,7 @@
   "id": "deki-clockworkpi-boards",
   "displayName": "ClockworkPi Boards",
   "description": "Build targets for ClockworkPi devices: the PicoCalc with a Raspberry Pi Pico",
-  "minEngine": "0.40.0",
+  "minEngine": "0.50.0",
   "buildDefine": "DEKI_PACKAGE_CLOCKWORKPI",
   "platformRequires": [
     "pico"

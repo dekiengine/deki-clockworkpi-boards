@@ -3,7 +3,7 @@
 Notable changes to `deki-clockworkpi-boards`. Engine and editor changes are in the
 [engine changelog](https://github.com/dekiengine/deki-engine/blob/master/CHANGELOG.md).
 
-## Unreleased
+## 0.50.0
 
 ### Added
 - **`PicoCalcSpeaker.h`**: the PicoCalc's speakers (GP26 and GP27) for a game
