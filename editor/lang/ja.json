@@ -1,0 +1,16 @@
+{
+    "How long the controller is given to answer a read, in milliseconds. ClockworkPi's examples wait 16.": "コントローラーが読み取りに応答するまで待つ時間 (ミリ秒) です。ClockworkPi のサンプルは 16 待ちます。",
+    "How often the keys are asked for while none is pressed, in milliseconds. While keys come in, they are asked for every frame.": "キーが押されていない間にキーを問い合わせる間隔 (ミリ秒) です。キー入力が続いている間は毎フレーム問い合わせます。",
+    "I2C Port": "I2C ポート",
+    "Input": "入力",
+    "Keyboard Backlight": "キーボードのバックライト",
+    "Pico Calc Setup": "PicoCalc 設定",
+    "PicoCalc Keyboard": "PicoCalc キーボード",
+    "Poll Interval Ms": "ポーリング間隔 (ms)",
+    "Reply Delay Ms": "応答待ち時間 (ms)",
+    "Screen Backlight": "画面のバックライト",
+    "The PicoCalc's keyboard controller: keys, screen and keyboard backlights, battery, power off.": "PicoCalc のキーボードコントローラーです。キー、画面とキーボードのバックライト、バッテリー、電源オフを扱います。",
+    "The keyboard's light at boot, 0 (off) to 255. -1 leaves it as the controller has it.": "起動時のキーボードの明るさです。0 (オフ) から 255。-1 ならコントローラーの設定のままです。",
+    "The screen's brightness at boot, 0 to 255. The controller keeps it between 16 and 240. -1 leaves it as the controller has it.": "起動時の画面の明るさです。0 から 255。コントローラーは 16 から 240 の間に保ちます。-1 ならコントローラーの設定のままです。",
+    "Which I2C bus the controller is on. Must match the I2C Bus component that set that port up.": "コントローラーがつながっている I2C バスです。そのポートを設定した I2C バスコンポーネントと一致させてください。"
+}

@@ -1,0 +1,16 @@
+{
+    "How long the controller is given to answer a read, in milliseconds. ClockworkPi's examples wait 16.": "给控制器响应一次读取的时间，以毫秒计。ClockworkPi 的示例等待 16。",
+    "How often the keys are asked for while none is pressed, in milliseconds. While keys come in, they are asked for every frame.": "没有按键按下时查询按键的间隔，以毫秒计。有按键输入时，每帧都会查询。",
+    "I2C Port": "I2C 端口",
+    "Input": "输入",
+    "Keyboard Backlight": "键盘背光",
+    "Pico Calc Setup": "PicoCalc 设置",
+    "PicoCalc Keyboard": "PicoCalc 键盘",
+    "Poll Interval Ms": "轮询间隔 (ms)",
+    "Reply Delay Ms": "应答等待时间 (ms)",
+    "Screen Backlight": "屏幕背光",
+    "The PicoCalc's keyboard controller: keys, screen and keyboard backlights, battery, power off.": "PicoCalc 的键盘控制器：按键、屏幕和键盘背光、电池、关机。",
+    "The keyboard's light at boot, 0 (off) to 255. -1 leaves it as the controller has it.": "启动时键盘的亮度，0（关）到 255。-1 则保持控制器当前的设置。",
+    "The screen's brightness at boot, 0 to 255. The controller keeps it between 16 and 240. -1 leaves it as the controller has it.": "启动时屏幕的亮度，0 到 255。控制器会把它限制在 16 到 240 之间。-1 则保持控制器当前的设置。",
+    "Which I2C bus the controller is on. Must match the I2C Bus component that set that port up.": "控制器所在的 I2C 总线。必须与设置该端口的 I2C 总线组件一致。"
+}
