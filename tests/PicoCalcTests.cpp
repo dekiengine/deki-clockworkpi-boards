@@ -25,10 +25,12 @@ namespace
 {
 
 // A keyboard controller on a bus: records what is written and answers reads
-// from a script. Time is moved by hand.
+// from a script. Time is moved by hand. While it does not answer, writes are
+// counted as tries but not recorded.
 struct FakeController
 {
     std::vector<std::vector<uint8_t>> writes;
+    int tries = 0;
     std::deque<std::pair<uint8_t, uint8_t>> keyEvents;  // [state, code] left in the FIFO
     uint8_t battery = 0x80 | 77;                        // charging, 77%
     uint8_t lastRegister = 0;
@@ -41,6 +43,7 @@ struct FakeController
         auto controller = std::make_unique<PicoCalcController>(
             [this](const uint8_t* bytes, size_t count)
             {
+                ++tries;
                 if (!answers)
                 {
                     return false;
@@ -209,14 +212,31 @@ TEST(PicoCalcController, WritesSetRegistersWithTheWriteFlagAndTheLatestValue)
     EXPECT_EQ(fake.writes[2], (std::vector<uint8_t>{ 0x8E, 10 }));
 }
 
-TEST(PicoCalcController, NoBatteryReadsAsUnknown)
+// The controller says 0 when there is no battery. Taking the battery out
+// shows at the next reading, one battery interval on, not before.
+TEST(PicoCalcController, ABatteryTakenOutReadsAsUnknownAtTheNextReading)
 {
     FakeController fake;
-    fake.battery = 0;
     auto controller = fake.Make();
     controller->SetReplyDelayMs(0);
+    controller->SetBatteryIntervalMs(1000);
     controller->Update();
     controller->Update();
+    ASSERT_EQ(controller->GetBatteryPercent(), 77);
+
+    fake.battery = 0;
+    for (int i = 0; i < 99; ++i)
+    {
+        fake.now += 10;
+        controller->Update();
+    }
+    EXPECT_EQ(controller->GetBatteryPercent(), 77);  // not read again yet
+
+    fake.now += 20;
+    for (int i = 0; i < 4; ++i)
+    {
+        controller->Update();  // a key poll may be under way, then the battery
+    }
     EXPECT_EQ(controller->GetBatteryPercent(), -1);
     EXPECT_FALSE(controller->IsCharging());
 }
@@ -228,11 +248,17 @@ TEST(PicoCalcController, AMissingControllerIsAskedAgainAfterAPause)
     FakeController fake;
     fake.answers = false;
     auto controller = fake.Make();
-    for (int i = 0; i < 100; ++i)
+    controller->Update();
+    EXPECT_EQ(fake.tries, 1);
+    for (int i = 0; i < 499; ++i)
     {
-        controller->Update();
         fake.now += 1;
+        controller->Update();
     }
+    EXPECT_EQ(fake.tries, 1);
+    fake.now += 1;
+    controller->Update();
+    EXPECT_EQ(fake.tries, 2);
     EXPECT_FALSE(controller->IsFound());
 
     fake.answers = true;
@@ -240,6 +266,24 @@ TEST(PicoCalcController, AMissingControllerIsAskedAgainAfterAPause)
     controller->Update();
     EXPECT_EQ(fake.writes.size(), 1u);
     EXPECT_TRUE(controller->IsFound());
+}
+
+// A backlight change the controller missed is kept and sent once it answers
+// again, not dropped.
+TEST(PicoCalcController, AWriteTheControllerMissedIsSentAgain)
+{
+    FakeController fake;
+    fake.answers = false;
+    auto controller = fake.Make();
+    controller->SetScreenBacklight(100);
+    controller->Update();
+    ASSERT_EQ(fake.tries, 1);
+
+    fake.answers = true;
+    fake.now += 500;
+    controller->Update();
+    ASSERT_EQ(fake.writes.size(), 1u);
+    EXPECT_EQ(fake.writes[0], (std::vector<uint8_t>{ 0x85, 100 }));
 }
 
 TEST(PicoCalcKeyboard, AKeyIsDownFromItsPressToItsRelease)
