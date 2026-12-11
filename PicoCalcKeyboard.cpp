@@ -62,10 +62,8 @@ void PicoCalcKeyboard::RegisterEventCallback(const DekiInput::InputEventCallback
     m_Callbacks.push_back(callback);
 }
 
-bool PicoCalcKeyboard::GetPointerPosition(int32_t* x, int32_t* y) const
+bool PicoCalcKeyboard::GetPointerPosition([[maybe_unused]] int32_t* x, [[maybe_unused]] int32_t* y) const
 {
-    (void)x;
-    (void)y;
     return false;
 }
 

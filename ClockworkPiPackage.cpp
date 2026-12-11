@@ -24,7 +24,7 @@ using namespace DekiClockworkPi;
 extern "C"
 {
     // Registers the package's components once. Returns how many there are.
-    DEKI_CLOCKWORKPI_API int DekiClockworkPiEnsureRegistered(void)
+    DEKI_CLOCKWORKPI_API int DekiClockworkPiEnsureRegistered()
     {
         if (s_ClockworkPiRegistered)
         {
@@ -42,12 +42,12 @@ extern "C"
     // Plugin metadata
     // =============================================================================
 
-    DEKI_PLUGIN_API const char* DekiPluginGetName(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetName()
     {
         return "Deki ClockworkPi Package";
     }
 
-    DEKI_PLUGIN_API const char* DekiPluginGetVersion(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetVersion()
     {
 #ifdef DEKI_PACKAGE_VERSION
         return DEKI_PACKAGE_VERSION;
@@ -56,17 +56,17 @@ extern "C"
 #endif
     }
 
-    DEKI_PLUGIN_API int DekiPluginInit(void)
+    DEKI_PLUGIN_API int DekiPluginInit()
     {
         return 0;
     }
 
-    DEKI_PLUGIN_API void DekiPluginShutdown(void)
+    DEKI_PLUGIN_API void DekiPluginShutdown()
     {
         s_ClockworkPiRegistered = false;
     }
 
-    DEKI_PLUGIN_API int DekiPluginGetComponentCount(void)
+    DEKI_PLUGIN_API int DekiPluginGetComponentCount()
     {
         return ::DekiClockworkPiGetAutoComponentCount();
     }
@@ -76,7 +76,7 @@ extern "C"
         return ::DekiClockworkPiGetAutoComponentMeta(index);
     }
 
-    DEKI_PLUGIN_API void DekiPluginRegisterComponents(void)
+    DEKI_PLUGIN_API void DekiPluginRegisterComponents()
     {
         DekiClockworkPiEnsureRegistered();
     }
@@ -85,7 +85,7 @@ extern "C"
     // Package-specific API, with names that do not clash when DLLs link each other
     // =============================================================================
 
-    DEKI_CLOCKWORKPI_API const char* DekiClockworkPiGetName(void)
+    DEKI_CLOCKWORKPI_API const char* DekiClockworkPiGetName()
     {
         return "ClockworkPi";
     }
